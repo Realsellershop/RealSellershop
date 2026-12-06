@@ -2,297 +2,1155 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Real Seller Shop</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>MONEY BHAI | M JALAL — Creative Video Editor &amp; Web Architect</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
+  :root {
+    --bg: #05070c;
+    --surface: rgba(17, 22, 34, 0.72);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-glow: rgba(245, 158, 11, 0.45);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent-2: #fbbf24;
+    --green: #10b981;
+    --green-glow: rgba(16, 185, 129, 0.35);
+    --purple: #8b5cf6;
+  }
 
-/* ===== GLOBAL ===== */
-body{
-    margin:0;
-    font-family:Arial;
-    background:#0b1b3a;
-    color:white;
-}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-/* ===== SPLASH ===== */
-#splash{
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:#07122b;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    z-index:9999;
-    animation: hideSplash 3s forwards;
-}
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
 
-#splash img{
-    width:150px;
-    height:150px;
-    border-radius:50%;
-    border:4px solid #00bfff;
-    box-shadow:0 0 20px #00bfff;
-    animation: zoomIn 1.5s;
-}
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    width: 100%;
+  }
 
-#splash h1{
-    margin-top:10px;
-    animation: glow 1s infinite alternate;
-}
+  /* 2026 AMBIENT AI MESH BACKGROUND */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.13), transparent 45%),
+      radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.13), transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.1), transparent 50%);
+    animation: auroraShift 14s ease-in-out infinite alternate;
+  }
 
-@keyframes zoomIn{
-    from{transform:scale(0);}
-    to{transform:scale(1);}
-}
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+  }
 
-@keyframes glow{
-    from{text-shadow:0 0 5px #00bfff;}
-    to{text-shadow:0 0 20px #00bfff;}
-}
+  @keyframes auroraShift {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.06) translate(-10px, 10px); }
+  }
 
-@keyframes hideSplash{
-    80%{opacity:1;}
-    100%{opacity:0;visibility:hidden;}
-}
+  a { text-decoration: none; color: inherit; }
 
-/* ===== HEADER ===== */
-header{
-    background:#102a5c;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:10px;
-}
+  /* FLOATING GLASS NAVBAR */
+  header {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+    padding: 0 14px;
+  }
 
-.logo{
-    width:120px;
-}
+  .nav-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    background: rgba(12, 16, 26, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
 
-nav a{
-    margin:0 10px;
-    color:white;
-    text-decoration:none;
-}
+  .brand {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
 
-.owner{
-    color:#00bfff;
-}
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulseDot 2s infinite;
+    flex-shrink: 0;
+  }
 
-/* CART COUNT */
-.cart-count{
-    background:red;
-    padding:5px 10px;
-    border-radius:50%;
-}
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.6; }
+  }
 
-/* ===== SEARCH ===== */
-.search{
-    text-align:center;
-    margin:10px;
-}
+  .brand span {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+  }
 
-.search input{
-    width:80%;
-    padding:10px;
-    border-radius:10px;
-    border:none;
-}
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
 
-/* ===== SLIDER ===== */
-.slider{
-    height:200px;
-    background-size:cover;
-    background-position:center;
-    margin:10px;
-    border-radius:15px;
-    transition:1s;
-}
+  .nav-links a:hover { color: #fff; }
 
-/* ===== CATEGORY ===== */
-.categories{
-    text-align:center;
-}
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 18px var(--green-glow);
+  }
 
-.categories button{
-    margin:5px;
-    padding:8px 12px;
-    border:none;
-    border-radius:10px;
-    background:#00bfff;
-    color:white;
-    cursor:pointer;
-}
+  /* CONTAINER */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
 
-/* ===== PRODUCTS ===== */
-.products{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:15px;
-    padding:10px;
-}
+  /* HERO SECTION */
+  .hero {
+    padding: 44px 0 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: center;
+  }
 
-.card{
-    background:#102a5c;
-    padding:10px;
-    border-radius:10px;
-    text-align:center;
-    position:relative;
-}
+  .ai-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 16px;
+  }
 
-.card:hover{
-    transform:scale(1.05);
-}
+  .hero h1 {
+    font-size: 48px;
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
 
-.card img{
-    width:100%;
-}
+  .hero h1 .serif-italic {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 54px;
+    background: linear-gradient(90deg, #fff, #f59e0b, #fde68a, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textShimmer 4s linear infinite;
+  }
 
-/* HOT BADGE */
-.hot{
-    position:absolute;
-    top:5px;
-    left:5px;
-    background:red;
-    padding:3px 6px;
-    font-size:12px;
-}
+  @keyframes textShimmer {
+    to { background-position: 200% center; }
+  }
 
-.price{
-    color:#00ff88;
-}
+  /* LIVE TYPEWRITER SUBTITLE */
+  .type-line {
+    font-size: 17px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+    min-height: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
 
-/* BUTTONS */
-button{
-    padding:5px;
-    border:none;
-    border-radius:5px;
-    margin-top:5px;
-}
+  .typed-word {
+    color: var(--accent);
+    border-right: 2px solid var(--accent);
+    padding-right: 4px;
+    animation: blinkCursor 0.8s step-end infinite;
+  }
 
-.order{
-    display:block;
-    background:#25D366;
-    color:white;
-    text-decoration:none;
-    margin-top:5px;
-    padding:5px;
-}
+  @keyframes blinkCursor {
+    50% { border-color: transparent; }
+  }
 
-/* ===== FOOTER ===== */
-footer{
-    text-align:center;
-    background:#102a5c;
-    padding:10px;
-}
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 560px;
+    margin-bottom: 24px;
+  }
 
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+    font-family: inherit;
+    min-height: 48px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #000;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+  }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    border: 1px solid var(--border);
+  }
+  .btn-glass:active { transform: scale(0.98); }
+
+  .btn-wa {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    box-shadow: 0 8px 24px var(--green-glow);
+  }
+  .btn-wa:active { transform: scale(0.98); }
+
+  /* 3D ANIMATED PORTRAIT CARD */
+  .portrait-stage {
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .portrait-card {
+    width: 100%;
+    max-width: 340px;
+    background: linear-gradient(160deg, rgba(24, 31, 48, 0.88), rgba(11, 15, 25, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    padding: 14px;
+    position: relative;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+    animation: floatCard 6s ease-in-out infinite;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    height: 330px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #131a29;
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .photo-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5, 7, 12, 0.94) 0%, rgba(5, 7, 12, 0.15) 45%, transparent 100%);
+  }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .photo-caption h3 {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .photo-caption span {
+    font-size: 12px;
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  .status-pill {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    color: #34d399;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .float-chip {
+    position: absolute;
+    background: rgba(15, 20, 32, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+  }
+  .chip-1 { top: -10px; left: 8px; color: var(--accent-2); }
+  .chip-2 { bottom: 78px; right: 8px; color: #c4b5fd; }
+
+  /* REVEAL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SECTIONS */
+  section { padding: 38px 0; }
+
+  .sec-head {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  .sec-head .eyebrow {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .sec-head h2 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .sec-head p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* BENTO PACKAGES GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .bento-card {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .bento-card.featured {
+    border: 1.5px solid rgba(245, 158, 11, 0.55);
+    background: linear-gradient(155deg, rgba(245, 158, 11, 0.09), rgba(17, 22, 34, 0.88));
+  }
+
+  .pop-badge {
+    display: inline-block;
+    width: fit-content;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #000;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .pkg-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
+  .pkg-desc { color: var(--muted); font-size: 13.5px; }
+
+  .pkg-price {
+    font-size: 34px;
+    font-weight: 800;
+    color: #fff;
+    margin: 14px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .pkg-price span { color: var(--accent); }
+  .pkg-price small { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+  .pkg-list {
+    list-style: none;
+    margin-bottom: 22px;
+    color: #cbd5e1;
+    font-size: 13.5px;
+  }
+  .pkg-list li {
+    padding: 7px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .pkg-list li:last-child { border-bottom: none; }
+  .pkg-list li::before {
+    content: "✦";
+    color: var(--accent);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  /* FORMS */
+  .form-card {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+  }
+
+  .form-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .form-card .sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+
+  .fg { margin-bottom: 14px; }
+  .fg label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* 16px font prevents iOS/Android auto-zoom on focus */
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: rgba(5, 7, 12, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+
+  /* DROPZONE */
+  .dropzone {
+    display: block;
+    border: 1.5px dashed rgba(245, 158, 11, 0.5);
+    background: rgba(245, 158, 11, 0.05);
+    border-radius: 14px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .dropzone input { display: none; }
+  .file-status { margin-top: 8px; font-size: 13px; font-weight: 600; word-break: break-word; }
+
+  /* EASYPAISA PAYMENT PANEL */
+  .pay-panel {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 20, 32, 0.94));
+    border: 1.5px solid rgba(16, 185, 129, 0.45);
+    border-radius: 22px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .ep-tag {
+    display: inline-block;
+    background: var(--green);
+    color: #000;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .acc-box {
+    background: rgba(5, 7, 12, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .acc-num {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #34d399;
+  }
+
+  .copy-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* MOBILE APP BOTTOM NAVIGATION BAR */
+  .mobile-bottom-nav {
+    display: none;
+  }
+
+  /* FLOATING WHATSAPP */
+  .float-wa {
+    position: fixed;
+    bottom: 22px;
+    right: 18px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    padding: 13px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13.5px;
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.45);
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 16px 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 24px;
+  }
+
+  /* =========================================
+     MOBILE SCREEN OPTIMIZATION (<= 860px)
+     ========================================= */
+  @media (max-width: 860px) {
+    body {
+      padding-bottom: 72px; /* Space for mobile bottom nav */
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 28px 0 32px;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .ai-pill {
+      margin: 0 auto 14px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      letter-spacing: -0.6px;
+    }
+
+    .hero h1 .serif-italic {
+      font-size: 38px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .type-line {
+      justify-content: center;
+      font-size: 15px;
+      min-height: 44px;
+    }
+
+    .hero p {
+      margin: 0 auto 22px;
+      font-size: 14px;
+    }
+
+    .hero-btns {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .hero-btns .btn {
+      width: 100%;
+    }
+
+    .portrait-card {
+      max-width: 310px;
+      margin: 0 auto;
+    }
+
+    .photo-frame {
+      height: 310px;
+    }
+
+    .grid-2, .pay-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .sec-head h2 {
+      font-size: 24px;
+    }
+
+    .bento-card, .form-card, .pay-panel {
+      padding: 20px 16px;
+      border-radius: 18px;
+    }
+
+    .pkg-price {
+      font-size: 30px;
+    }
+
+    .acc-num {
+      font-size: 21px;
+    }
+
+    .pay-panel .btn-wa {
+      width: 100%;
+    }
+
+    /* Lift floating WhatsApp above mobile bottom nav */
+    .float-wa {
+      bottom: 76px;
+      right: 14px;
+      padding: 11px 15px;
+      font-size: 12.5px;
+    }
+
+    /* Sticky Thumb-Friendly Mobile Bottom Bar */
+    .mobile-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 14, 23, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 1001;
+      padding: 8px 4px;
+    }
+
+    .mobile-bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mobile-bottom-nav a span.ico {
+      font-size: 17px;
+    }
+
+    .mobile-bottom-nav a:active,
+    .mobile-bottom-nav a:hover {
+      color: var(--accent);
+    }
+  }
 </style>
 </head>
-
 <body>
 
-<!-- SPLASH -->
-<div id="splash">
-    <img src="https://raw.githubusercontent.com/Realsellershop/RealSellershop/main/logo.jpg">
-    <h1>CEO JALAL</h1>
-</div>
+<div class="ambient-bg"></div>
+<div class="grid-overlay"></div>
 
-<!-- HEADER -->
+<!-- TOP HEADER -->
 <header>
-    <img src="https://raw.githubusercontent.com/Realsellershop/RealSellershop/main/logo.jpg" class="logo">
-
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">Products</a>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <div class="brand-dot"></div>
+      MONEY BHAI <span>PRO</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#packages">Packages</a>
+      <a href="#upload-video">Send Video (50MB)</a>
+      <a href="#order-website">Custom Website</a>
+      <a href="#payment">EasyPaisa</a>
     </nav>
-
-    <div>
-        <span class="owner">M JALAL</span>
-        🛒 <span class="cart-count" id="count">0</span>
-    </div>
+    <a href="https://wa.me" target="_blank" class="nav-cta">
+      💬 WhatsApp
+    </a>
+  </div>
 </header>
 
-<!-- SEARCH -->
-<div class="search">
-    <input type="text" placeholder="Search..." onkeyup="search(this.value)">
+<div class="container">
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <div class="reveal active">
+      <div class="ai-pill">✦ PAID CREATIVE STUDIO • BY M JALAL</div>
+      <h1>
+        Crafting Viral Edits &amp;
+        <span class="serif-italic">Next-Gen Websites.</span>
+      </h1>
+      <div class="type-line">
+        <span>Expert in</span>
+        <span class="typed-word" id="typed-text">TikTok &amp; Reels Viral Edits</span>
+      </div>
+      <p>
+        Welcome to <strong>MONEY BHAI</strong>. I help TikTokers, YouTubers, and brands stand out with high-impact video editing and custom mobile-ready websites. Upload your raw video (up to 50MB) or send your website idea below.
+      </p>
+      <div class="hero-btns">
+        <a href="#upload-video" class="btn btn-primary">🎬 Send Video (50MB)</a>
+        <a href="#order-website" class="btn btn-glass">💻 Build My Website</a>
+      </div>
+    </div>
+
+    <!-- PORTRAIT CARD -->
+    <div class="portrait-stage reveal active">
+      <div class="portrait-card" id="tilt-card">
+        <div class="float-chip chip-1">🎬 4K Video Pro</div>
+        <div class="float-chip chip-2">⚡ Web Architect</div>
+
+        <div class="photo-frame">
+          <!-- Save your photo as "profile.jpg" in the same folder as index.html -->
+          <img src="profile.jpg" alt="M JALAL - MONEY BHAI" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22350%22 height=%22350%22><rect width=%22350%22 height=%22350%22 fill=%22%23131a29%22/><text x=%2250%%22 y=%2246%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f59e0b%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22>M JALAL</text><text x=%2250%%22 y=%2257%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2213%22>Upload photo as profile.jpg</text></svg>'">
+          <div class="photo-gradient"></div>
+          <div class="photo-caption">
+            <div>
+              <h3>M JALAL</h3>
+              <span>Brand: MONEY BHAI</span>
+            </div>
+            <div class="status-pill">● Online</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO EDITING PACKAGES -->
+  <section id="packages" class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Transparent Pricing</span>
+      <h2>Video Editing &amp; Photography Packages</h2>
+      <p>Professional quality tailored for creators and special events</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Package 1 -->
+      <div class="bento-card">
+        <div>
+          <div class="pkg-title">Normal Video Editing or Photography</div>
+          <p class="pkg-desc">Ideal for TikTok videos, YouTube Shorts, Instagram Reels, and crisp photo retouching.</p>
+          <div class="pkg-price"><span>Rs. 599</span> <small>/ per project</small></div>
+          <ul class="pkg-list">
+            <li>Smooth cuts, beat-sync transitions &amp; background music</li>
+            <li>Professional photo retouching &amp; color correction</li>
+            <li>HD export optimized for TikTok, Reels &amp; Shorts</li>
+            <li>Fast turnaround delivered directly on WhatsApp</li>
+          </ul>
+        </div>
+        <button class="btn btn-glass" style="width:100%;" onclick="selectPkg('Normal Video Editing or Photography (Rs. 599)')">Choose Rs. 599 Package →</button>
+      </div>
+
+      <!-- Package 2 -->
+      <div class="bento-card featured">
+        <div>
+          <span class="pop-badge">MOST POPULAR</span>
+          <div class="pkg-title">High-Professional Vlog, Wedding or Family Function Editing</div>
+          <p class="pkg-desc">Cinematic storytelling for full YouTube vlogs, weddings, birthday parties, and family events.</p>
+          <div class="pkg-price"><span>Rs. 2,000</span> <small>/ per video</small></div>
+          <ul class="pkg-list">
+            <li>Cinematic color grading, slow-motion &amp; sound design</li>
+            <li>Full YouTube Vlog, Wedding, or Party highlight film</li>
+            <li>Custom animated titles, intros &amp; clean audio mixing</li>
+            <li>Full HD / 4K master quality output</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="selectPkg('High-Professional Vlog, Wedding or Family Function Editing (Rs. 2,000)')">Choose Rs. 2,000 Package →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER SECTIONS -->
+  <section class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Start Your Project</span>
+      <h2>Send Video or Website Idea</h2>
+      <p>Submit your details below to launch your order directly on WhatsApp</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- 1. VIDEO UPLOAD (UP TO 50MB) -->
+      <div class="form-card" id="upload-video">
+        <h3>🎬 Send Video for Editing (Max 50MB)</h3>
+        <p class="sub">Select your video file (up to 50MB), pick a package, and send your order.</p>
+
+        <div class="fg">
+          <label>Your Name *</label>
+          <input type="text" id="vid-name" placeholder="Enter your full name">
+        </div>
+        <div class="fg">
+          <label>Select Package *</label>
+          <select id="vid-pkg">
+            <option value="Normal Video Editing or Photography (Rs. 599)">Normal Video / Photography — Rs. 599</option>
+            <option value="High-Professional Vlog, Wedding or Family Function Editing (Rs. 2,000)">Pro Vlog / Wedding / Party — Rs. 2,000</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Attach Video File (Max 50MB) *</label>
+          <label class="dropzone" for="vid-file">
+            <div style="font-size:26px; margin-bottom:4px;">📤</div>
+            <div style="font-weight:700; font-size:14px;">Tap to Choose Video File</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">MP4, MOV, AVI • Maximum size: 50MB</div>
+            <input type="file" id="vid-file" accept="video/*,image/*" onchange="checkVideoFile(this)">
+          </label>
+          <div class="file-status" id="file-status"></div>
+        </div>
+        <div class="fg">
+          <label>Editing Instructions</label>
+          <textarea id="vid-notes" rows="3" placeholder="Tell me what music, text, or style you want..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="submitVideoOrder()">🚀 Send Video Order on WhatsApp</button>
+      </div>
+
+      <!-- 2. WEBSITE IDEA ORDER -->
+      <div class="form-card" id="order-website">
+        <h3>💻 Request a Custom Website</h3>
+        <p class="sub">Want a modern mobile-friendly website like this? Share your idea below.</p>
+
+        <div class="fg">
+          <label>Your Name / Brand Name *</label>
+          <input type="text" id="web-name" placeholder="e.g. Ali Travels / Your Brand">
+        </div>
+        <div class="fg">
+          <label>Website Category *</label>
+          <select id="web-type">
+            <option value="Business / Agency Website">Business / Agency Website</option>
+            <option value="Creator Portfolio Website">Creator Portfolio Website</option>
+            <option value="E-Commerce / Online Store">E-Commerce / Online Store</option>
+            <option value="Travel / Booking Website">Travel / Booking Website</option>
+            <option value="Custom Web Project">Other Custom Web Project</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Estimated Budget (PKR)</label>
+          <input type="text" id="web-budget" placeholder="e.g. Rs. 5,000 - Rs. 15,000">
+        </div>
+        <div class="fg">
+          <label>Describe Your Website Idea *</label>
+          <textarea id="web-idea" rows="4" placeholder="Write your website idea, pages needed, or features..."></textarea>
+        </div>
+        <button class="btn btn-wa" style="width:100%;" onclick="submitWebOrder()">💬 Send Website Idea on WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EASYPAISA PAYMENT SECTION -->
+  <section id="payment" class="reveal">
+    <div class="pay-panel">
+      <div>
+        <span class="ep-tag">💳 OFFICIAL EASYPAISA PAYMENT</span>
+        <h2 style="font-size:24px; font-weight:800; margin-bottom:8px;">Pay via EasyPaisa &amp; Share Screenshot</h2>
+        <p style="color:var(--muted); font-size:13.5px;">
+          All editing and website orders are paid services. Send your payment to the EasyPaisa account below and share the screenshot on WhatsApp to start your work.
+        </p>
+
+        <div class="acc-box">
+          <div>
+            <div style="font-size:12px; color:var(--muted);">Account Title: <strong style="color:#fff;">M JALAL</strong></div>
+            <div class="acc-num" id="ep-number">03195363123</div>
+          </div>
+          <button class="copy-btn" onclick="copyEasyPaisa()">📋 Copy</button>
+        </div>
+
+        <a href="https://wa.me" target="_blank" class="btn btn-wa">
+          📸 Send Payment Screenshot on WhatsApp
+        </a>
+      </div>
+
+      <div style="background:rgba(5, 7, 12, 0.6); border:1px solid var(--border); border-radius:16px; padding:18px;">
+        <h4 style="color:var(--accent-2); margin-bottom:10px; font-size:14.5px;">3 Easy Steps to Order:</h4>
+        <ol style="padding-left:18px; color:#cbd5e1; font-size:13px; line-height:1.9;">
+          <li>Select an <strong>Editing Package</strong> or submit your <strong>Website Idea</strong>.</li>
+          <li>Send payment to EasyPaisa: <strong>03195363123</strong>.</li>
+          <li>Send your <strong>payment screenshot</strong> and video file on WhatsApp (<strong>03195363123</strong>).</li>
+        </ol>
+      </div>
+    </div>
+  </section>
 </div>
 
-<!-- SLIDER -->
-<div class="slider" id="slider"></div>
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me" target="_blank" class="float-wa">
+  💬 WhatsApp Chat
+</a>
 
-<!-- CATEGORY -->
-<div class="categories">
-    <button onclick="filter('all')">All</button>
-    <button onclick="filter('watch')">Watch</button>
-    <button onclick="filter('audio')">Audio</button>
-</div>
-
-<!-- PRODUCTS -->
-<div class="products" id="products">
-
-<div class="card watch">
-    <span class="hot">HOT</span>
-    <img src="https://via.placeholder.com/200">
-    <h3>Smart Watch</h3>
-    <p class="price">Rs.2499</p>
-    <button onclick="add('Watch')">Add</button>
-    <a class="order" href="#">Order</a>
-</div>
-
-<div class="card audio">
-    <img src="https://via.placeholder.com/200">
-    <h3>Headphones</h3>
-    <p class="price">Rs.3999</p>
-    <button onclick="add('Headphones')">Add</button>
-    <a class="order" href="#">Order</a>
-</div>
-
-</div>
+<!-- MOBILE BOTTOM NAVIGATION BAR -->
+<nav class="mobile-bottom-nav">
+  <a href="#packages"><span class="ico">💎</span>Packages</a>
+  <a href="#upload-video"><span class="ico">🎬</span>Send Video</a>
+  <a href="#order-website"><span class="ico">💻</span>Website</a>
+  <a href="#payment"><span class="ico">💳</span>EasyPaisa</a>
+</nav>
 
 <footer>
-© Real Seller Shop | CEO JALAL
+  <strong>MONEY BHAI</strong> — By <strong>M JALAL</strong> | WhatsApp &amp; EasyPaisa: <strong>03195363123</strong><br>
+  Professional Video Editing &amp; Custom Web Development Studio
 </footer>
 
 <script>
+  const WA_NUMBER = "923195363123";
+  let selectedVideoFile = null;
 
-/* CART */
-let count=0;
-function add(){
-    count++;
-    document.getElementById("count").innerText=count;
-}
+  /* 1. AI TYPEWRITER WORD ANIMATION */
+  const words = [
+    "TikTok & Reels Viral Edits",
+    "YouTube Cinematic Vlogs",
+    "Wedding & Event Films",
+    "Modern Mobile Websites"
+  ];
+  let wordIdx = 0, charIdx = 0, isDeleting = false;
+  const typedEl = document.getElementById("typed-text");
 
-/* SEARCH */
-function search(val){
-    let cards=document.querySelectorAll(".card");
-    cards.forEach(c=>{
-        c.style.display=c.innerText.toLowerCase().includes(val.toLowerCase())?"block":"none";
+  function typeLoop() {
+    const current = words[wordIdx];
+    if (!isDeleting) {
+      typedEl.textContent = current.substring(0, charIdx + 1);
+      charIdx++;
+      if (charIdx === current.length) {
+        isDeleting = true;
+        setTimeout(typeLoop, 1800);
+        return;
+      }
+    } else {
+      typedEl.textContent = current.substring(0, charIdx - 1);
+      charIdx--;
+      if (charIdx === 0) {
+        isDeleting = false;
+        wordIdx = (wordIdx + 1) % words.length;
+      }
+    }
+    setTimeout(typeLoop, isDeleting ? 45 : 80);
+  }
+  typeLoop();
+
+  /* 2. 3D TILT ON DESKTOP POINTER */
+  const tiltCard = document.getElementById("tilt-card");
+  if (tiltCard && window.matchMedia("(pointer: fine)").matches) {
+    tiltCard.addEventListener("mousemove", (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
     });
-}
-
-/* FILTER */
-function filter(cat){
-    let cards=document.querySelectorAll(".card");
-    cards.forEach(c=>{
-        c.style.display=(cat=="all"||c.classList.contains(cat))?"block":"none";
+    tiltCard.addEventListener("mouseleave", () => {
+      tiltCard.style.transform = "rotateY(0deg) rotateX(0deg)";
     });
-}
+  }
 
-/* SLIDER */
-let imgs=[
- "https://via.placeholder.com/800x200",
- "https://via.placeholder.com/800x200/ff0000",
- "https://via.placeholder.com/800x200/0000ff"
-];
+  /* 3. SCROLL REVEAL */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add("active");
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-let i=0;
-setInterval(()=>{
-    document.getElementById("slider").style.backgroundImage=`url(${imgs[i]})`;
-    i=(i+1)%imgs.length;
-},2000);
+  /* 4. PACKAGE & FORM LOGIC */
+  function selectPkg(pkgName) {
+    document.getElementById("vid-pkg").value = pkgName;
+    document.getElementById("upload-video").scrollIntoView({ behavior: "smooth" });
+  }
 
+  function checkVideoFile(input) {
+    const status = document.getElementById("file-status");
+    const file = input.files[0];
+    if (!file) {
+      selectedVideoFile = null;
+      status.textContent = "";
+      return;
+    }
+    const maxBytes = 50 * 1024 * 1024;
+    const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+
+    if (file.size > maxBytes) {
+      status.style.color = "#f87171";
+      status.textContent = "❌ File too large (" + sizeMB + " MB). Max limit is 50MB.";
+      input.value = "";
+      selectedVideoFile = null;
+    } else {
+      status.style.color = "#34d399";
+      status.textContent = "✅ Selected: " + file.name + " (" + sizeMB + " MB)";
+      selectedVideoFile = file;
+    }
+  }
+
+  function submitVideoOrder() {
+    const name = document.getElementById("vid-name").value.trim();
+    const pkg = document.getElementById("vid-pkg").value;
+    const notes = document.getElementById("vid-notes").value.trim();
+
+    if (!name) { alert("Please enter your name first."); return; }
+    if (!selectedVideoFile) { alert("Please select a video file (up to 50MB) first."); return; }
+
+    const sizeMB = (selectedVideoFile.size / (1024 * 1024)).toFixed(2);
+    const msg =
+      "Assalam-o-Alaikum *MONEY BHAI (M JALAL)*! 🎬\n\n" +
+      "*New Video Editing Order*\n" +
+      "• *Client Name:* " + name + "\n" +
+      "• *Package:* " + pkg + "\n" +
+      "• *Video File:* " + selectedVideoFile.name + " (" + sizeMB + " MB)\n" +
+      "• *Instructions:* " + (notes || "Standard professional edit") + "\n\n" +
+      "I am attaching the video file and EasyPaisa payment screenshot here.";
+
+    window.open("https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  function submitWebOrder() {
+    const name = document.getElementById("web-name").value.trim();
+    const type = document.getElementById("web-type").value;
+    const budget = document.getElementById("web-budget").value.trim();
+    const idea = document.getElementById("web-idea").value.trim();
+
+    if (!name || !idea) { alert("Please enter your name and describe your website idea."); return; }
+
+    const msg =
+      "Assalam-o-Alaikum *MONEY BHAI (M JALAL)*! 💻\n\n" +
+      "*New Custom Website Order*\n" +
+      "• *Client / Brand:* " + name + "\n" +
+      "• *Website Type:* " + type + "\n" +
+      "• *Budget:* " + (budget || "Discuss on chat") + "\n" +
+      "• *Website Idea:* " + idea + "\n\n" +
+      "Please share details so I can send the EasyPaisa payment.";
+
+    window.open("https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  function copyEasyPaisa() {
+    const num = document.getElementById("ep-number").textContent.trim();
+    navigator.clipboard.writeText(num).then(() => {
+      alert("EasyPaisa number copied: " + num + " (M JALAL)");
+    });
+  }
 </script>
 
 </body>
