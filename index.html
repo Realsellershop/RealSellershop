@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>MONEY BHAI | M JALAL — Creative Video Editor &amp; Web Architect</title>
+<title>MONEY BHAI | M JALAL — Creative Video Editor, Web Architect &amp; Tech Store</title>
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
@@ -20,6 +20,7 @@
     --green: #10b981;
     --green-glow: rgba(16, 185, 129, 0.35);
     --purple: #8b5cf6;
+    --blue: #3b82f6;
   }
 
   * {
@@ -135,8 +136,8 @@
 
   .nav-links {
     display: flex;
-    gap: 22px;
-    font-size: 13.5px;
+    gap: 18px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--muted);
   }
@@ -285,6 +286,13 @@
   }
   .btn-wa:active { transform: scale(0.98); }
 
+  .btn-blue {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+  }
+  .btn-blue:active { transform: scale(0.98); }
+
   /* 3D ANIMATED PORTRAIT CARD */
   .portrait-stage {
     perspective: 1000px;
@@ -424,11 +432,17 @@
     margin-top: 6px;
   }
 
-  /* BENTO PACKAGES GRID */
+  /* BENTO GRIDS */
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
   }
 
   .bento-card {
@@ -460,20 +474,46 @@
     margin-bottom: 10px;
   }
 
+  .free-badge {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #34d399;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .paid-badge {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(59, 130, 246, 0.18);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    color: #60a5fa;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
   .pkg-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
   .pkg-desc { color: var(--muted); font-size: 13.5px; }
 
   .pkg-price {
-    font-size: 34px;
+    font-size: 22px;
     font-weight: 800;
     color: #fff;
     margin: 14px 0;
     display: flex;
-    align-items: baseline;
-    gap: 6px;
+    align-items: center;
+    gap: 8px;
   }
   .pkg-price span { color: var(--accent); }
-  .pkg-price small { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .pkg-price small { font-size: 12.5px; color: var(--muted); font-weight: 500; }
 
   .pkg-list {
     list-style: none;
@@ -528,7 +568,6 @@
     letter-spacing: 0.5px;
   }
 
-  /* 16px font prevents iOS/Android auto-zoom on focus */
   input[type="text"], select, textarea {
     width: 100%;
     background: rgba(5, 7, 12, 0.85);
@@ -558,12 +597,12 @@
   .dropzone input { display: none; }
   .file-status { margin-top: 8px; font-size: 13px; font-weight: 600; word-break: break-word; }
 
-  /* EASYPAISA PAYMENT PANEL */
+  /* PAYMENT & SCREENSHOT PANEL */
   .pay-panel {
     background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 20, 32, 0.94));
     border: 1.5px solid rgba(16, 185, 129, 0.45);
     border-radius: 22px;
-    padding: 24px;
+    padding: 26px;
     display: grid;
     grid-template-columns: 1.25fr 0.75fr;
     gap: 22px;
@@ -581,35 +620,14 @@
     margin-bottom: 10px;
   }
 
-  .acc-box {
-    background: rgba(5, 7, 12, 0.75);
+  .pay-note-box {
+    background: rgba(5, 7, 12, 0.72);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px 16px;
+    padding: 15px 16px;
     margin: 16px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .acc-num {
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    color: #34d399;
-  }
-
-  .copy-btn {
-    background: #fff;
-    color: #000;
-    border: none;
-    padding: 9px 14px;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 13px;
-    cursor: pointer;
+    font-size: 13.5px;
+    color: #e2e8f0;
   }
 
   /* MOBILE APP BOTTOM NAVIGATION BAR */
@@ -649,7 +667,7 @@
      ========================================= */
   @media (max-width: 860px) {
     body {
-      padding-bottom: 72px; /* Space for mobile bottom nav */
+      padding-bottom: 72px;
     }
 
     .nav-links {
@@ -707,7 +725,7 @@
       height: 310px;
     }
 
-    .grid-2, .pay-panel {
+    .grid-2, .grid-3, .pay-panel {
       grid-template-columns: 1fr;
     }
 
@@ -720,19 +738,10 @@
       border-radius: 18px;
     }
 
-    .pkg-price {
-      font-size: 30px;
-    }
-
-    .acc-num {
-      font-size: 21px;
-    }
-
     .pay-panel .btn-wa {
       width: 100%;
     }
 
-    /* Lift floating WhatsApp above mobile bottom nav */
     .float-wa {
       bottom: 76px;
       right: 14px;
@@ -740,10 +749,9 @@
       font-size: 12.5px;
     }
 
-    /* Sticky Thumb-Friendly Mobile Bottom Bar */
     .mobile-bottom-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       position: fixed;
       bottom: 0;
       left: 0;
@@ -753,7 +761,7 @@
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       z-index: 1001;
-      padding: 8px 4px;
+      padding: 8px 2px;
     }
 
     .mobile-bottom-nav a {
@@ -762,13 +770,13 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--muted);
     }
 
     .mobile-bottom-nav a span.ico {
-      font-size: 17px;
+      font-size: 16px;
     }
 
     .mobile-bottom-nav a:active,
@@ -791,10 +799,12 @@
       MONEY BHAI <span>PRO</span>
     </a>
     <nav class="nav-links">
-      <a href="#packages">Packages</a>
-      <a href="#upload-video">Send Video (50MB)</a>
-      <a href="#order-website">Custom Website</a>
-      <a href="#payment">EasyPaisa</a>
+      <a href="#packages">Services</a>
+      <a href="#upload-video">Send Video</a>
+      <a href="#order-website">Website</a>
+      <a href="#tech-store">iPhone &amp; Laptop</a>
+      <a href="#free-apps">Mod APKs</a>
+      <a href="#payment">Payment</a>
     </nav>
     <a href="https://wa.me" target="_blank" class="nav-cta">
       💬 WhatsApp
@@ -806,7 +816,7 @@
   <!-- HERO SECTION -->
   <div class="hero">
     <div class="reveal active">
-      <div class="ai-pill">✦ PAID CREATIVE STUDIO • BY M JALAL</div>
+      <div class="ai-pill">✦ PAID CREATIVE STUDIO &amp; TECH STORE • BY M JALAL</div>
       <h1>
         Crafting Viral Edits &amp;
         <span class="serif-italic">Next-Gen Websites.</span>
@@ -816,23 +826,23 @@
         <span class="typed-word" id="typed-text">TikTok &amp; Reels Viral Edits</span>
       </div>
       <p>
-        Welcome to <strong>MONEY BHAI</strong>. I help TikTokers, YouTubers, and brands stand out with high-impact video editing and custom mobile-ready websites. Upload your raw video (up to 50MB) or send your website idea below.
+        Welcome to <strong>MONEY BHAI</strong>. I help TikTokers, YouTubers, and brands stand out with paid video editing, custom websites, verified iPhone &amp; Laptop deals, and creator apps.
       </p>
       <div class="hero-btns">
         <a href="#upload-video" class="btn btn-primary">🎬 Send Video (50MB)</a>
-        <a href="#order-website" class="btn btn-glass">💻 Build My Website</a>
+        <a href="#tech-store" class="btn btn-glass">📱 Buy iPhone / Laptop</a>
       </div>
     </div>
 
-    <!-- PORTRAIT CARD -->
+    <!-- PORTRAIT CARD WITH YOUR PICTURE -->
     <div class="portrait-stage reveal active">
       <div class="portrait-card" id="tilt-card">
         <div class="float-chip chip-1">🎬 4K Video Pro</div>
-        <div class="float-chip chip-2">⚡ Web Architect</div>
+        <div class="float-chip chip-2">⚡ Web &amp; Tech</div>
 
         <div class="photo-frame">
-          <!-- Save your photo as "profile.jpg" in the same folder as index.html -->
-          <img src="profile.jpg" alt="M JALAL - MONEY BHAI" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22350%22 height=%22350%22><rect width=%22350%22 height=%22350%22 fill=%22%23131a29%22/><text x=%2250%%22 y=%2246%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f59e0b%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22>M JALAL</text><text x=%2250%%22 y=%2257%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2213%22>Upload photo as profile.jpg</text></svg>'">
+          <!-- Save your uploaded photo as "profile.jpg" in the same folder as index.html -->
+          <img id="owner-photo" src="profile.jpg" alt="M JALAL - MONEY BHAI">
           <div class="photo-gradient"></div>
           <div class="photo-caption">
             <div>
@@ -846,21 +856,21 @@
     </div>
   </div>
 
-  <!-- VIDEO EDITING PACKAGES -->
+  <!-- VIDEO EDITING & PHOTOGRAPHY SERVICES (NO EXACT RATES) -->
   <section id="packages" class="reveal">
     <div class="sec-head">
-      <span class="eyebrow">Transparent Pricing</span>
-      <h2>Video Editing &amp; Photography Packages</h2>
-      <p>Professional quality tailored for creators and special events</p>
+      <span class="eyebrow">Paid Editing Studio</span>
+      <h2>Video Editing &amp; Photography Services</h2>
+      <p>Professional paid editing for TikTokers, YouTubers, and special family events</p>
     </div>
 
     <div class="grid-2">
       <!-- Package 1 -->
       <div class="bento-card">
         <div>
-          <div class="pkg-title">Normal Video Editing or Photography</div>
+          <div class="pkg-title">Standard Video Editing or Photography</div>
           <p class="pkg-desc">Ideal for TikTok videos, YouTube Shorts, Instagram Reels, and crisp photo retouching.</p>
-          <div class="pkg-price"><span>Rs. 599</span> <small>/ per project</small></div>
+          <div class="pkg-price"><span>Paid Service</span> <small>• Contact for Quote</small></div>
           <ul class="pkg-list">
             <li>Smooth cuts, beat-sync transitions &amp; background music</li>
             <li>Professional photo retouching &amp; color correction</li>
@@ -868,16 +878,16 @@
             <li>Fast turnaround delivered directly on WhatsApp</li>
           </ul>
         </div>
-        <button class="btn btn-glass" style="width:100%;" onclick="selectPkg('Normal Video Editing or Photography (Rs. 599)')">Choose Rs. 599 Package →</button>
+        <button class="btn btn-glass" style="width:100%;" onclick="selectPkg('Standard Video Editing or Photography (Paid)')">Order Standard Editing →</button>
       </div>
 
       <!-- Package 2 -->
       <div class="bento-card featured">
         <div>
-          <span class="pop-badge">MOST POPULAR</span>
-          <div class="pkg-title">High-Professional Vlog, Wedding or Family Function Editing</div>
+          <span class="pop-badge">HIGH-PROFESSIONAL</span>
+          <div class="pkg-title">Pro Vlog, Wedding or Family Function Editing</div>
           <p class="pkg-desc">Cinematic storytelling for full YouTube vlogs, weddings, birthday parties, and family events.</p>
-          <div class="pkg-price"><span>Rs. 2,000</span> <small>/ per video</small></div>
+          <div class="pkg-price"><span>Paid Service</span> <small>• Contact for Quote</small></div>
           <ul class="pkg-list">
             <li>Cinematic color grading, slow-motion &amp; sound design</li>
             <li>Full YouTube Vlog, Wedding, or Party highlight film</li>
@@ -885,34 +895,34 @@
             <li>Full HD / 4K master quality output</li>
           </ul>
         </div>
-        <button class="btn btn-primary" style="width:100%;" onclick="selectPkg('High-Professional Vlog, Wedding or Family Function Editing (Rs. 2,000)')">Choose Rs. 2,000 Package →</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="selectPkg('High-Professional Vlog, Wedding or Family Function Editing (Paid)')">Order Pro Editing →</button>
       </div>
     </div>
   </section>
 
-  <!-- ORDER SECTIONS -->
+  <!-- ORDER SECTIONS: VIDEO UPLOAD + WEBSITE IDEA -->
   <section class="reveal">
     <div class="sec-head">
       <span class="eyebrow">Start Your Project</span>
       <h2>Send Video or Website Idea</h2>
-      <p>Submit your details below to launch your order directly on WhatsApp</p>
+      <p>Submit your details below to launch your paid order directly on WhatsApp</p>
     </div>
 
     <div class="grid-2">
       <!-- 1. VIDEO UPLOAD (UP TO 50MB) -->
       <div class="form-card" id="upload-video">
         <h3>🎬 Send Video for Editing (Max 50MB)</h3>
-        <p class="sub">Select your video file (up to 50MB), pick a package, and send your order.</p>
+        <p class="sub">Select your video file (up to 50MB), pick a service tier, and send your order.</p>
 
         <div class="fg">
           <label>Your Name *</label>
           <input type="text" id="vid-name" placeholder="Enter your full name">
         </div>
         <div class="fg">
-          <label>Select Package *</label>
+          <label>Select Service Tier *</label>
           <select id="vid-pkg">
-            <option value="Normal Video Editing or Photography (Rs. 599)">Normal Video / Photography — Rs. 599</option>
-            <option value="High-Professional Vlog, Wedding or Family Function Editing (Rs. 2,000)">Pro Vlog / Wedding / Party — Rs. 2,000</option>
+            <option value="Standard Video Editing or Photography (Paid)">Standard Video Editing / Photography (Paid)</option>
+            <option value="High-Professional Vlog, Wedding or Family Function Editing (Paid)">Pro Vlog / Wedding / Family Function (Paid)</option>
           </select>
         </div>
         <div class="fg">
@@ -952,8 +962,8 @@
           </select>
         </div>
         <div class="fg">
-          <label>Estimated Budget (PKR)</label>
-          <input type="text" id="web-budget" placeholder="e.g. Rs. 5,000 - Rs. 15,000">
+          <label>Estimated Budget</label>
+          <input type="text" id="web-budget" placeholder="Enter your target budget">
         </div>
         <div class="fg">
           <label>Describe Your Website Idea *</label>
@@ -964,25 +974,144 @@
     </div>
   </section>
 
-  <!-- EASYPAISA PAYMENT SECTION -->
+  <!-- NEW SECTION: IPHONE (6 TO 14 PRO MAX ONLY) & LAPTOP / CHROMEBOOK SALE -->
+  <section id="tech-store" class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Verified Tech Deals</span>
+      <h2>iPhone &amp; Laptop / Chromebook Store</h2>
+      <p>Contact me directly to buy clean iPhones (iPhone 6 to 14 Pro Max only) and Laptops/Chromebooks</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- iPhone Sale Card -->
+      <div class="form-card">
+        <span class="pop-badge">IPHONE 6 TO 14 PRO MAX ONLY</span>
+        <h3>📱 Buy Verified iPhones</h3>
+        <p class="sub">Looking to buy an iPhone? Select your desired model (from iPhone 6 up to iPhone 14 Pro Max only) and message me for availability and details.</p>
+
+        <div class="fg">
+          <label>Select iPhone Model (6 to 14 Pro Max) *</label>
+          <select id="iphone-model">
+            <option value="iPhone 6 / 6s / 6 Plus">iPhone 6 / 6s / 6 Plus</option>
+            <option value="iPhone 7 / 7 Plus">iPhone 7 / 7 Plus</option>
+            <option value="iPhone 8 / 8 Plus">iPhone 8 / 8 Plus</option>
+            <option value="iPhone X / XR / XS / XS Max">iPhone X / XR / XS / XS Max</option>
+            <option value="iPhone 11 / 11 Pro / 11 Pro Max">iPhone 11 / 11 Pro / 11 Pro Max</option>
+            <option value="iPhone 12 / 12 Pro / 12 Pro Max">iPhone 12 / 12 Pro / 12 Pro Max</option>
+            <option value="iPhone 13 / 13 Pro / 13 Pro Max">iPhone 13 / 13 Pro / 13 Pro Max</option>
+            <option value="iPhone 14 / 14 Plus / 14 Pro / 14 Pro Max">iPhone 14 / 14 Plus / 14 Pro / 14 Pro Max</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Storage / PTA Requirement</label>
+          <input type="text" id="iphone-spec" placeholder="e.g. 128GB / 256GB, PTA Approved or Non-PTA">
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="inquireIphone()">📲 Contact for iPhone on WhatsApp</button>
+      </div>
+
+      <!-- Laptop & Chromebook Sale Card -->
+      <div class="form-card">
+        <span class="paid-badge">LAPTOPS &amp; CHROMEBOOKS</span>
+        <h3>💻 Buy Laptops &amp; Chromebooks</h3>
+        <p class="sub">Quality tested Laptops and Chromebooks available for students, freelancers, and office work. Send your requirements below.</p>
+
+        <div class="fg">
+          <label>Select Device Type *</label>
+          <select id="laptop-type">
+            <option value="Chromebook (Student / Fast Browsing)">Chromebook (Student / Fast Browsing)</option>
+            <option value="Windows Laptop (Core i5 / i7)">Windows Laptop (Core i5 / i7)</option>
+            <option value="Editing / Heavy Work Laptop">Editing / Heavy Work Laptop</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Preferred Brand or Specs</label>
+          <input type="text" id="laptop-spec" placeholder="e.g. HP, Dell, Lenovo, 8GB RAM / 256GB SSD">
+        </div>
+        <button class="btn btn-blue" style="width:100%;" onclick="inquireLaptop()">💬 Contact for Laptop / Chromebook</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW SECTION: FREE ANDROID MOD APKS & PAID IPHONE CAPCUT -->
+  <section id="free-apps" class="reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Creator Tools &amp; Apps</span>
+      <h2>Free Android Mod APKs &amp; iPhone CapCut</h2>
+      <p>Download free Mod APKs for Android or get low-price paid CapCut Pro for iPhone</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- 1. CapCut Mod APK (Free for Android Only) -->
+      <div class="bento-card">
+        <div>
+          <span class="free-badge">FREE • ANDROID ONLY</span>
+          <div class="pkg-title">CapCut Pro Mod APK</div>
+          <p class="pkg-desc">Unlocked pro templates, filters, smooth slow-motion, and no watermark—exclusively for Android devices.</p>
+          <ul class="pkg-list" style="margin-top:14px;">
+            <li>100% Free for Android users</li>
+            <li>All Pro effects &amp; exports unlocked</li>
+            <li>Direct APK download link</li>
+          </ul>
+        </div>
+        <!-- Replace href="#" with your CapCut Mod APK link when ready -->
+        <a href="#" onclick="appDownloadAlert(event, 'CapCut Pro Mod APK (Android)')" class="btn btn-wa" style="width:100%;">
+          ⬇️ Download APK (Android)
+        </a>
+      </div>
+
+      <!-- 2. Wink Mod APK (Free for Android Only) -->
+      <div class="bento-card">
+        <div>
+          <span class="free-badge">FREE • ANDROID ONLY</span>
+          <div class="pkg-title">Wink Pro Mod APK</div>
+          <p class="pkg-desc">AI video quality enhancer, 4K face retouching, and ultra-HD restoration—free for Android users only.</p>
+          <ul class="pkg-list" style="margin-top:14px;">
+            <li>100% Free for Android users</li>
+            <li>VIP AI quality repair unlocked</li>
+            <li>Direct APK download link</li>
+          </ul>
+        </div>
+        <!-- Replace href="#" with your Wink Mod APK link when ready -->
+        <a href="#" onclick="appDownloadAlert(event, 'Wink Pro Mod APK (Android)')" class="btn btn-wa" style="width:100%;">
+          ⬇️ Download APK (Android)
+        </a>
+      </div>
+
+      <!-- 3. CapCut Pro for iPhone (Paid - Very Low Price) -->
+      <div class="bento-card featured">
+        <div>
+          <span class="pop-badge">PAID • VERY LOW PRICE</span>
+          <div class="pkg-title">CapCut Pro for iPhone (iOS)</div>
+          <p class="pkg-desc">Official working CapCut Pro access for iPhone users at a super affordable low price. Fast activation on WhatsApp.</p>
+          <ul class="pkg-list" style="margin-top:14px;">
+            <li>Works smoothly on all iPhones (iOS)</li>
+            <li>Very low &amp; affordable price</li>
+            <li>Instant setup support via WhatsApp</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="orderIphoneCapcut()">
+          🍏 Get iPhone CapCut (Low Price)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERIC PAYMENT & SCREENSHOT SECTION (EASYPAISA NAME & NUMBER REMOVED) -->
   <section id="payment" class="reveal">
     <div class="pay-panel">
       <div>
-        <span class="ep-tag">💳 OFFICIAL EASYPAISA PAYMENT</span>
-        <h2 style="font-size:24px; font-weight:800; margin-bottom:8px;">Pay via EasyPaisa &amp; Share Screenshot</h2>
+        <span class="ep-tag">💳 PAYMENT &amp; ORDER CONFIRMATION</span>
+        <h2 style="font-size:24px; font-weight:800; margin-bottom:8px;">Complete Payment &amp; Send Screenshot</h2>
         <p style="color:var(--muted); font-size:13.5px;">
-          All editing and website orders are paid services. Send your payment to the EasyPaisa account below and share the screenshot on WhatsApp to start your work.
+          All video editing, website development, iPhone/Laptop orders, and iPhone CapCut activations are paid services. Message me on WhatsApp to receive payment account details, then share your payment screenshot to start immediately.
         </p>
 
-        <div class="acc-box">
-          <div>
-            <div style="font-size:12px; color:var(--muted);">Account Title: <strong style="color:#fff;">M JALAL</strong></div>
-            <div class="acc-num" id="ep-number">03195363123</div>
-          </div>
-          <button class="copy-btn" onclick="copyEasyPaisa()">📋 Copy</button>
+        <div class="pay-note-box">
+          <strong>Account Title:</strong> M JALAL &nbsp;|&nbsp; <strong>Status:</strong> Verified Creator &amp; Seller<br>
+          <span style="color:var(--muted); font-size:12.5px;">Tap the button below to request payment details or send your payment receipt screenshot directly on WhatsApp.</span>
         </div>
 
-        <a href="https://wa.me" target="_blank" class="btn btn-wa">
+        <a href="https://wa.me." target="_blank" class="btn btn-wa">
           📸 Send Payment Screenshot on WhatsApp
         </a>
       </div>
@@ -990,9 +1119,9 @@
       <div style="background:rgba(5, 7, 12, 0.6); border:1px solid var(--border); border-radius:16px; padding:18px;">
         <h4 style="color:var(--accent-2); margin-bottom:10px; font-size:14.5px;">3 Easy Steps to Order:</h4>
         <ol style="padding-left:18px; color:#cbd5e1; font-size:13px; line-height:1.9;">
-          <li>Select an <strong>Editing Package</strong> or submit your <strong>Website Idea</strong>.</li>
-          <li>Send payment to EasyPaisa: <strong>03195363123</strong>.</li>
-          <li>Send your <strong>payment screenshot</strong> and video file on WhatsApp (<strong>03195363123</strong>).</li>
+          <li>Submit your <strong>Video</strong>, <strong>Website Idea</strong>, or <strong>Device Inquiry</strong>.</li>
+          <li>Ask for <strong>payment account details</strong> on WhatsApp and transfer the fee.</li>
+          <li>Send your <strong>payment screenshot</strong> on WhatsApp to start your work right away.</li>
         </ol>
       </div>
     </div>
@@ -1006,15 +1135,16 @@
 
 <!-- MOBILE BOTTOM NAVIGATION BAR -->
 <nav class="mobile-bottom-nav">
-  <a href="#packages"><span class="ico">💎</span>Packages</a>
-  <a href="#upload-video"><span class="ico">🎬</span>Send Video</a>
+  <a href="#packages"><span class="ico">🎬</span>Editing</a>
   <a href="#order-website"><span class="ico">💻</span>Website</a>
-  <a href="#payment"><span class="ico">💳</span>EasyPaisa</a>
+  <a href="#tech-store"><span class="ico">📱</span>iPhone/PC</a>
+  <a href="#free-apps"><span class="ico">⬇️</span>Mod APKs</a>
+  <a href="#payment"><span class="ico">💳</span>Payment</a>
 </nav>
 
 <footer>
-  <strong>MONEY BHAI</strong> — By <strong>M JALAL</strong> | WhatsApp &amp; EasyPaisa: <strong>03195363123</strong><br>
-  Professional Video Editing &amp; Custom Web Development Studio
+  <strong>MONEY BHAI</strong> — By <strong>M JALAL</strong><br>
+  Professional Video Editing, Custom Websites, Verified iPhones/Laptops &amp; Creator Apps
 </footer>
 
 <script>
@@ -1025,7 +1155,8 @@
   const words = [
     "TikTok & Reels Viral Edits",
     "YouTube Cinematic Vlogs",
-    "Wedding & Event Films",
+    "iPhone 6 to 14 Pro Max Sales",
+    "Laptops & Chromebooks",
     "Modern Mobile Websites"
   ];
   let wordIdx = 0, charIdx = 0, isDeleting = false;
@@ -1115,12 +1246,12 @@
     const sizeMB = (selectedVideoFile.size / (1024 * 1024)).toFixed(2);
     const msg =
       "Assalam-o-Alaikum *MONEY BHAI (M JALAL)*! 🎬\n\n" +
-      "*New Video Editing Order*\n" +
+      "*New Paid Video Editing Order*\n" +
       "• *Client Name:* " + name + "\n" +
-      "• *Package:* " + pkg + "\n" +
+      "• *Service Tier:* " + pkg + "\n" +
       "• *Video File:* " + selectedVideoFile.name + " (" + sizeMB + " MB)\n" +
       "• *Instructions:* " + (notes || "Standard professional edit") + "\n\n" +
-      "I am attaching the video file and EasyPaisa payment screenshot here.";
+      "Please share payment details so I can send the video file and payment screenshot.";
 
     window.open("https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
   }
@@ -1138,18 +1269,50 @@
       "*New Custom Website Order*\n" +
       "• *Client / Brand:* " + name + "\n" +
       "• *Website Type:* " + type + "\n" +
-      "• *Budget:* " + (budget || "Discuss on chat") + "\n" +
+      "• *Target Budget:* " + (budget || "Discuss on chat") + "\n" +
       "• *Website Idea:* " + idea + "\n\n" +
-      "Please share details so I can send the EasyPaisa payment.";
+      "Please share quote and payment details.";
 
     window.open("https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
   }
 
-  function copyEasyPaisa() {
-    const num = document.getElementById("ep-number").textContent.trim();
-    navigator.clipboard.writeText(num).then(() => {
-      alert("EasyPaisa number copied: " + num + " (M JALAL)");
-    });
+  function inquireIphone() {
+    const model = document.getElementById("iphone-model").value;
+    const spec = document.getElementById("iphone-spec").value.trim();
+    const msg =
+      "Assalam-o-Alaikum *MONEY BHAI (M JALAL)*! 📱\n\n" +
+      "*iPhone Purchase Inquiry*\n" +
+      "• *Model:* " + model + "\n" +
+      "• *Storage / PTA:* " + (spec || "Any available") + "\n\n" +
+      "Please share available stock, condition, and details.";
+    window.open("https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  function inquireLaptop() {
+    const type = document.getElementById("laptop-type").value;
+    const spec = document.getElementById("laptop-spec").value.trim();
+    const msg =
+      "Assalam-o-Alaikum *MONEY BHAI (M JALAL)*! 💻\n\n" +
+      "*Laptop / Chromebook Inquiry*\n" +
+      "• *Device Type:* " + type + "\n" +
+      "• *Preferred Specs:* " + (spec || "Any good option") + "\n\n" +
+      "Please share available Laptops/Chromebooks and details.";
+    window.open("https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  function orderIphoneCapcut() {
+    const msg =
+      "Assalam-o-Alaikum *MONEY BHAI (M JALAL)*! 🍏\n\n" +
+      "I want to buy *CapCut Pro for iPhone (Low Price Paid Plan)*. Please share payment details for activation.";
+    window.open("https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  function appDownloadAlert(e, appName) {
+    const link = e.currentTarget.getAttribute("href");
+    if (link === "#") {
+      e.preventDefault();
+      alert(appName + " download link will be updated soon! You can also message MONEY BHAI on WhatsApp for the direct APK link.");
+    }
   }
 </script>
 
